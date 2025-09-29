@@ -1,77 +1,79 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import Button from './components/Button';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import TextInput from './components/TextInput';
+import Button from './components/Button';
+import { Alert } from 'react-native';
 
-const Registration = () => {
-  const [title, setTitle] = useState('Registration');
-  const [name, setName] = useState('');
-  const [username, setUsername] = useState('');
-  const [email, setEmail] = useState('');
-  const [address, setAddress] = useState('');
-  const [phoneNumber, setPhoneNumber] = useState('');
+const Exercise6 = () => {
+  const [form, setForm] = useState({
+    name: '',
+    username: '',
+    email: '',
+    address: '',
+    phone: '',
+  });
 
-  const onRegister = () => {
-    console.log({
-      name,
-      username,
-      email,
-      address,
-      phoneNumber,
-    });
+  const handleChange = (field: string, value: string) => {
+    setForm({ ...form, [field]: value });
+  };
+
+  const handleRegister = () => {
+    console.log('Data Registrasi:', form);
+    // atau tampilkan pop-up
+    Alert.alert('Registrasi Berhasil!', 'Nama: ${form.name}');
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>{title}</Text>
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.title}>Registration</Text>
+
       <TextInput
-        placeholder="Masukan nama lengkap anda"
         label="Name"
-        onChangeText={setName}
+        placeholder="Masukan nama lengkap anda"
+        value={form.name}
+        onChangeText={text => handleChange('name', text)}
       />
       <TextInput
-        placeholder="Masukan username anda"
         label="Username"
-        onChangeText={setUsername}
+        placeholder="Masukan username anda"
+        value={form.username}
+        onChangeText={text => handleChange('username', text)}
       />
       <TextInput
-        placeholder="Masukan email anda"
         label="Email"
-        onChangeText={setEmail}
+        placeholder="Masukan email anda"
+        keyboardType="email-address"
+        value={form.email}
+        onChangeText={text => handleChange('email', text)}
       />
       <TextInput
-        placeholder="Masukan alamat anda"
         label="Address"
-        onChangeText={setAddress}
+        placeholder="Masukan alamat anda"
+        value={form.address}
+        onChangeText={text => handleChange('address', text)}
       />
       <TextInput
-        placeholder="Masukan Nomor telepon anda"
         label="Phone Number"
-        onChangeText={setPhoneNumber}
-        keyboardType="numeric"
+        placeholder="Masukan nomor telepon anda"
+        keyboardType="phone-pad"
+        value={form.phone}
+        onChangeText={text => handleChange('phone', text)}
       />
-      <Button
-        label="Register"
-        color="#9B59B6"
-        colorText="#ffffff"
-        onPress={onRegister}
-      />
-    </View>
+
+      <Button label="Register" onPress={handleRegister} />
+    </ScrollView>
   );
 };
 
-export default Registration;
+export default Exercise6;
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 60,
-    paddingHorizontal: 30,
-    backgroundColor: '#fff',
+    padding: 20,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: 'bold',
-    color: 'black',
-    marginBottom: 40,
+    marginBottom: 20,
   },
 });

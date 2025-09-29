@@ -1,44 +1,29 @@
 import React from 'react';
-import { View, Text, TextInput as RNTextInput, StyleSheet } from 'react-native';
+import { TextInput as Input, Text, StyleSheet } from 'react-native';
 
-type InputProps = {
-  label: string;
-  placeholder: string;
-  secureTextEntry?: boolean;
-};
-
-const TextInput = ({
-  label,
-  placeholder,
-  secureTextEntry = false,
-}: InputProps) => {
+const TextInput = ({ placeholder, label, ...rest }) => {
   return (
-    <View style={styles.container}>
+    <>
       <Text style={styles.label}>{label}</Text>
-      <RNTextInput
-        style={styles.input}
-        placeholder={placeholder}
-        secureTextEntry={secureTextEntry}
-      />
-    </View>
+      <Input style={styles.input} placeholder={placeholder} {...rest} />
+    </>
   );
 };
-
 export default TextInput;
 
 const styles = StyleSheet.create({
-  container: {
-    marginBottom: 15,
-  },
-  label: {
-    fontSize: 14,
-    marginBottom: 5,
-  },
   input: {
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 5,
+    borderColor: 'black',
+    borderRadius: 10,
+    height: 45,
     paddingHorizontal: 10,
-    height: 40,
+    marginBottom: 20,
+    fontSize: 14,
+    color: 'black',
+  },
+  label: {
+    fontWeight: 'bold',
+    fontSize: 18,
   },
 });
